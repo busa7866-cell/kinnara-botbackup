@@ -1,4 +1,13 @@
+const http = require('http');
 const TelegramBot = require('node-telegram-bot-api');
+
+const PORT = process.env.PORT || 3000;
+http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Kinnara Market Bot is alive!');
+}).listen(PORT, () => {
+    console.log(`HTTP Keep-Alive Server listening on port ${PORT}`);
+});
 
 const BOT_TOKEN = '8666396262:AAE9E39Td3mLkQTD7EvbDPGPrynAiFJIfsY';
 const bot = new TelegramBot(BOT_TOKEN, { polling: true });
@@ -80,6 +89,10 @@ bot.on('message', (msg) => {
     AUTHORIZED_STAFF_IDS.forEach((staffId) => {
         bot.sendMessage(staffId, notifyText);
     });
+});
+
+bot.on('polling_error', (err) => {
+    console.error("Polling error:", err.message);
 });
 
 console.log("Kinnara Market Bot Server is Running...");
