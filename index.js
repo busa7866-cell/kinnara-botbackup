@@ -9,7 +9,7 @@ http.createServer((req, res) => {
     console.log(`HTTP Keep-Alive Server listening on port ${PORT}`);
 });
 
-const BOT_TOKEN = '8666396262:AAE9E39Td3mLkQTD7EvbDPGPrynAiFJIfsY';
+const BOT_TOKEN = '8666396262:AAH1orKkOJZvGin4SV016PumKakfUYFUwyU';
 const bot = new TelegramBot(BOT_TOKEN, { polling: true });
 
 const AUTHORIZED_STAFF_IDS = [
